@@ -92,6 +92,35 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1.25rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link:focus-visible {
+            color: var(--color-text);
+        }
+
+        .nav-link:focus-visible,
+        .product-card-link:focus-visible {
+            outline: 2px solid var(--color-accent-dark);
+            outline-offset: 4px;
+            border-radius: 8px;
         }
 
         .logo {
@@ -878,7 +907,108 @@
             color: white;
         }
 
+        .more-products {
+            background: var(--color-bg);
+            padding: 4.5rem 2rem;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .more-products .section-header {
+            margin-bottom: 2.5rem;
+        }
+
+        .more-products .section-header h2 {
+            font-size: 2rem;
+        }
+
+        .product-card-link {
+            display: block;
+            max-width: 780px;
+            margin: 0 auto;
+            text-decoration: none;
+            color: inherit;
+            border-radius: 20px;
+        }
+
+        .product-card {
+            container-type: inline-size;
+            display: grid;
+            gap: 1rem;
+            padding: 2rem 2.25rem;
+            background: var(--color-bg-tertiary);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .product-card-link:hover .product-card,
+        .product-card-link:focus-visible .product-card {
+            transform: translateY(-3px);
+            border-color: #0B3D91;
+            box-shadow: 0 12px 24px -8px rgba(11, 61, 145, 0.14);
+        }
+
+        .product-card header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .product-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-text);
+        }
+
+        .product-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            background: rgba(11, 61, 145, 0.08);
+            color: #0B3D91;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .product-card p {
+            color: var(--color-text-secondary);
+            font-size: 1rem;
+            line-height: 1.65;
+        }
+
+        .product-card-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #0B3D91;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .product-card {
+                transition: none;
+            }
+        }
+
         @media (max-width: 640px) {
+            .nav-container {
+                padding: 0.875rem 1rem;
+                gap: 0.5rem 1rem;
+            }
+
+            .nav-actions {
+                gap: 0.625rem 1rem;
+            }
+
+            .product-card {
+                padding: 1.5rem;
+            }
+
             .floating-waitlist-btn {
                 bottom: 1.5rem;
                 right: 1.5rem;
@@ -898,8 +1028,9 @@
     <nav>
         <div class="nav-container">
             <div class="logo">Bou<span>ge</span></div>
-            <div style="display: flex; gap: 1.25rem; align-items: center;">
-                <a href="/support.html" style="color: var(--color-text-secondary); text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: color 0.2s;" onmouseover="this.style.color='var(--color-text)'" onmouseout="this.style.color='var(--color-text-secondary)'">Support</a>
+            <div class="nav-actions">
+                <a href="/rsm/" class="nav-link">Ration Shop Manager</a>
+                <a href="/support.html" class="nav-link">Support</a>
                 <span class="badge" style="background: linear-gradient(135deg, #FF3B30 0%, #FF2D55 100%);">We are Live! 🚀</span>
             </div>
         </div>
@@ -1145,15 +1276,37 @@
     </section>
     -->
 
+    <section class="more-products" aria-labelledby="tydon-products-heading">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2 id="tydon-products-heading">Also by Tydon Technologies</h2>
+                <p>Software built by Tydon Technologies Private Limited</p>
+            </div>
+            <a href="/rsm/" class="product-card-link animate-on-scroll">
+                <article class="product-card">
+                    <header>
+                        <h3>Ration Shop Manager</h3>
+                        <span class="product-tag">Android App for FPS Dealers</span>
+                    </header>
+                    <p>
+                        Digital Fair Price Shop (FPS) management app for ration dealers in India — featuring automated stock books, live PDS portal sync, beneficiary tracking, and WhatsApp reminders.
+                    </p>
+                    <span class="product-card-cta">Explore Ration Shop Manager →</span>
+                </article>
+            </a>
+        </div>
+    </section>
+
     <footer>
         <div class="footer-logo">Bou<span>ge</span></div>
-        <p>A product of <span class="company">Tydon Technologies Pvt Ltd</span></p>
+        <p>A product of <span class="company">Tydon Technologies Private Limited</span> · Makers of Bouge &amp; <a href="/rsm/" style="color: inherit; font-weight: 600; text-decoration: underline;">Ration Shop Manager</a></p>
         <p>Mumbai, India</p>
         <div class="footer-contact">
             <a href="mailto:founder@tydontech.com">founder@tydontech.com</a>
             <a href="mailto:help@tydontech.com">help@tydontech.com</a>
         </div>
         <div class="footer-contact" style="margin-top: 1rem;">
+            <a href="/rsm/">Ration Shop Manager</a>
             <a href="/privacy.html">Privacy Policy</a>
             <a href="/terms.html">Terms of Service</a>
             <a href="/support.html">Support</a>
